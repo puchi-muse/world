@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleList from '../../components/ArticleList.astro';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="記事">
+  <h1 class="page-title">記事</h1>
+  <ArticleList articles={articles} />
+</BaseLayout>
+
+<style>
+  .page-title { font-size: 28px; margin-bottom: 12px; }
+</style>

@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleList from '../../components/ArticleList.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  const tags = [...new Set(articles.flatMap((a) => a.data.tags))];
+  return tags.map((tag) => ({ params: { tag }, props: { tag } }));
+}
+
+const { tag } = Astro.props;
+const articles = (await getCollection('articles'))
+  .filter((a) => a.data.tags.includes(tag))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title={tag}>
+  <h1 class="page-title">{tag}</h1>
+  <ArticleList articles={articles} />
+  <p class="back"><a href="/tags">タグ一覧へ</a></p>
+</BaseLayout>
+
+<style>
+  .page-title { font-size: 28px; margin-bottom: 12px; }
+  .back { margin-top: 32px; font-size: 14px; }
+</style>

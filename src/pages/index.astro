@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleList from '../components/ArticleList.astro';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const latest = articles.slice(0, 5);
+---
+
+<BaseLayout title="world">
+  <section class="profile">
+    <h1>早寝</h1>
+    <p>読書・美術・建築・技術について書く。</p>
+    <p class="links">
+      <a href="https://x.com/hayo_nee">X</a>
+    </p>
+  </section>
+
+  <section class="latest">
+    <h2>新着記事</h2>
+    <ArticleList articles={latest} />
+  </section>
+</BaseLayout>
+
+<style>
+  .profile { margin-bottom: 48px; }
+  .profile h1 { font-size: 32px; margin-bottom: 8px; }
+  .profile p { margin: 0 0 8px; }
+  .links { display: flex; gap: 20px; font-size: 14px; }
+  .latest h2 { font-size: 20px; margin-bottom: 8px; }
+  @media (max-width: 560px) {
+    .profile h1 { font-size: 27px; }
+  }
+</style>

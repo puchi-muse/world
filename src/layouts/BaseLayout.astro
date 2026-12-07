@@ -1,0 +1,111 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const pageTitle = title === 'world' ? 'world' : `${title} | world`;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description ?? '読書・美術・建築・技術についての記録'} />
+    <title>{pageTitle}</title>
+    <style is:global>
+      :root {
+        --bg: #ece8e7;
+        --accent: #263dad;
+        --ink: #143850;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', YuGothic, sans-serif;
+        font-size: 16px;
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 {
+        font-family: 'Hiragino Mincho ProN', 'YuMincho', 'Yu Mincho', serif;
+        font-weight: 600;
+        line-height: 1.4;
+        margin: 0;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+      header.site {
+        padding: 28px 0 0;
+      }
+      .site-row {
+        display: flex; align-items: baseline; justify-content: space-between;
+        gap: 16px; flex-wrap: wrap;
+      }
+      .site-name {
+        font-family: 'Hiragino Mincho ProN', 'YuMincho', 'Yu Mincho', serif;
+        font-size: 28px; font-weight: 600; color: var(--ink);
+      }
+      .site-name:hover { text-decoration: none; color: var(--accent); }
+      nav.main { display: flex; gap: 20px; font-size: 14px; }
+      nav.main a { color: var(--ink); }
+      nav.main a:hover { color: var(--accent); text-decoration: none; }
+      main { padding: 40px 0 56px; }
+      footer.site {
+        padding: 20px 0 36px;
+        font-size: 13px;
+        opacity: 0.85;
+      }
+      .rule { border-top: 1px solid var(--ink); opacity: 0.18; margin: 20px 0 0; }
+      /* article list */
+      .article-list { list-style: none; margin: 0; padding: 0; }
+      .article-list li { padding: 14px 0; }
+      .article-list li + li { border-top: 1px solid rgba(20, 56, 80, 0.15); }
+      .article-date { font-size: 13px; opacity: 0.7; }
+      .article-title { font-size: 18px; font-weight: 600; display: block; margin: 2px 0; }
+      .tag-row { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+      .tag-row a { border: 1px solid var(--accent); border-radius: 2px; padding: 0 8px; line-height: 1.9; }
+      .tag-row a:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+      /* prose */
+      .prose h2 { font-size: 22px; margin: 36px 0 12px; }
+      .prose h3 { font-size: 18px; margin: 28px 0 8px; }
+      .prose p { margin: 0 0 16px; }
+      .prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+      .prose code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.9em; background: rgba(20, 56, 80, 0.08); padding: 1px 5px; border-radius: 2px;
+      }
+      .prose pre { background: var(--ink); color: var(--bg); padding: 16px; overflow-x: auto; border-radius: 2px; }
+      .prose pre code { background: transparent; padding: 0; color: inherit; }
+      @media (max-width: 560px) {
+        .site-name { font-size: 24px; }
+        main { padding: 28px 0 44px; }
+        .article-title { font-size: 17px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <div class="site-row">
+          <a class="site-name" href="/">world</a>
+          <nav class="main" aria-label="メインナビゲーション">
+            <a href="/articles">記事</a>
+            <a href="/tags">タグ</a>
+            <a href="/about">About</a>
+          </nav>
+        </div>
+        <div class="rule"></div>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <div class="rule"></div>
+      <footer class="site">world</footer>
+    </div>
+  </body>
+</html>
