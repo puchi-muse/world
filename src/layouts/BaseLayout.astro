@@ -4,7 +4,7 @@ interface Props {
   description?: string;
 }
 const { title, description } = Astro.props;
-const pageTitle = title === 'world' ? 'world' : `${title} | world`;
+const pageTitle = title === 'hayo_nee' ? 'hayo_nee' : `${title} | hayo_nee`;
 ---
 
 <!doctype html>
@@ -92,7 +92,7 @@ const pageTitle = title === 'world' ? 'world' : `${title} | world`;
     <div class="wrap">
       <header class="site">
         <div class="site-row">
-          <a class="site-name" href="/">world</a>
+          <a class="site-name" href="/">hayo_nee</a>
           <nav class="main" aria-label="メインナビゲーション">
             <a href="/articles">記事</a>
             <a href="/tags">タグ</a>
@@ -105,7 +105,7 @@ const pageTitle = title === 'world' ? 'world' : `${title} | world`;
         <slot />
       </main>
       <div class="rule"></div>
-      <footer class="site">world</footer>
+      <footer class="site">hayo_nee</footer>
     </div>
   </body>
 </html>

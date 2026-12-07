@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntry, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleList from '../components/ArticleList.astro';
 
@@ -8,19 +8,9 @@ const articles = (await getCollection('articles')).sort(
 );
 const latest = articles.slice(0, 5);
 
-// The profile block (name / intro / links) lives in
-// src/content/pages/profile.md so it can be edited from the Code
-// space like any other note.
-const profile = await getEntry('pages', 'profile');
-if (!profile) throw new Error('プロフィール（src/content/pages/profile.md）が見つかりません');
-const { Content: ProfileContent } = await render(profile);
 ---
 
-<BaseLayout title="world">
-  <section class="profile">
-    <ProfileContent />
-  </section>
-
+<BaseLayout title="hayo_nee">
   <section class="latest">
     <h2>新着記事</h2>
     <ArticleList articles={latest} />
@@ -28,12 +18,5 @@ const { Content: ProfileContent } = await render(profile);
 </BaseLayout>
 
 <style>
-  .profile { margin-bottom: 48px; }
-  .profile h1 { font-size: 32px; margin-bottom: 8px; }
-  .profile p { margin: 0 0 8px; }
-  .profile ul { list-style: none; display: flex; gap: 20px; font-size: 14px; margin: 0; padding: 0; }
   .latest h2 { font-size: 20px; margin-bottom: 8px; }
-  @media (max-width: 560px) {
-    .profile h1 { font-size: 27px; }
-  }
 </style>

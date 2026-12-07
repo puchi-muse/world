@@ -6,13 +6,20 @@ import ArticleList from '../../components/ArticleList.astro';
 const articles = (await getCollection('articles')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+const tags = [...new Set(articles.flatMap((a) => a.data.tags))].sort((a, b) =>
+  a.localeCompare(b, 'ja'),
+);
 ---
 
 <BaseLayout title="記事">
   <h1 class="page-title">記事</h1>
+  <p class="filters">
+    {tags.map((t) => <a href={`/tags/${t}`}>#{t}</a>)}
+  </p>
   <ArticleList articles={articles} />
 </BaseLayout>
 
 <style>
   .page-title { font-size: 28px; margin-bottom: 12px; }
+  .filters { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 8px; font-size: 15px; }
 </style>

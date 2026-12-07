@@ -15,8 +15,8 @@ const articles = (await getCollection('articles'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<BaseLayout title={tag}>
-  <h1 class="page-title">{tag}</h1>
+<BaseLayout title={`#${tag}`}>
+  <h1 class="page-title">#{tag}</h1>
   <ArticleList articles={articles} />
   <p class="back"><a href="/tags">タグ一覧へ</a></p>
 </BaseLayout>
