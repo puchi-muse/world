@@ -19,12 +19,14 @@ npm run build    # dist/ へビルド
 npm run preview  # ビルド結果のプレビュー
 ```
 
-## Cloudflare Pages デプロイ設定
+## Cloudflare Workers デプロイ設定
+
+静的アセットとして Workers へデプロイする（`wrangler.toml` の `[assets] directory = "./dist"`）。
 
 | 項目 | 値 |
 |---|---|
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Node.js | 20 以上（環境変数 `NODE_VERSION=20` 等で指定） |
+| Deploy command | `npx wrangler deploy` |
+| Node.js | 20 以上 |
 
-GitHub リポジトリと Cloudflare Pages を連携し、push で自動デプロイする想定。
+GitHub リポジトリと Cloudflare Workers を連携し、push で自動デプロイする想定。
