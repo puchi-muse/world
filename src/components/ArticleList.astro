@@ -13,15 +13,17 @@ const fmt = (d: Date) =>
   {
     articles.map((a) => (
       <li>
-        <span class="article-date">{fmt(a.data.date)}</span>
+        <span class="article-meta">
+          <span class="article-date">{fmt(a.data.date)}</span>
+          {a.data.tags.length > 0 && (
+            <span class="tag-row">
+              {a.data.tags.map((t) => (
+                <a href={`/tags/${t}`}>#{t}</a>
+              ))}
+            </span>
+          )}
+        </span>
         <a class="article-title" href={`/articles/${a.id}`}>{a.data.title}</a>
-        {a.data.tags.length > 0 && (
-          <span class="tag-row">
-            {a.data.tags.map((t) => (
-              <a href={`/tags/${t}`}>#{t}</a>
-            ))}
-          </span>
-        )}
       </li>
     ))
   }
