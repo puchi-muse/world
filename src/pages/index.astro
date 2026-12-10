@@ -11,10 +11,14 @@ const latest = articles.slice(0, 5);
 ---
 
 <BaseLayout title="hayo_nee">
-  <section class="latest">
-    <h2>新着記事</h2>
-    <ArticleList articles={latest} />
-  </section>
+  {
+    latest.length > 0 && (
+      <section class="latest">
+        <h2>新着記事</h2>
+        <ArticleList articles={latest} />
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style>
